@@ -1,0 +1,1104 @@
+/* ==========================================================
+   PARSH'S Diner — layers.css: depth on top of the existing design.
+   Adds light, shadow and layers, the marquee, one shared background
+   behind every section from the menu down, and the menu card sizes.
+   Same words, fonts and 5 colours as site.css.
+   Load last. Remove the link to this file and the old look is back.
+   ========================================================== */
+
+:root {
+  /* colours that belong on a red and white tablecloth (home page).
+     Same names and jobs as site.css, new shades. */
+  --night: #1c0d0b;        /* espresso: page and dark fields */
+  --night-rgb: 28 13 11;
+  --griddle: #321714;      /* chocolate: panels, cards, header, cart */
+  --griddle-rgb: 50 23 20;
+  --neon: #fffaf4;         /* white enamel: things you tap */
+  --neon-rgb: 255 250 244;
+  --streetlight: #fffaf4;  /* white: prices and highlights */
+  --streetlight-rgb: 255 240 230;
+  --cream: #fff7ee;        /* words */
+  --cream-rgb: 255 247 238;
+  --enamel: #b8202c;       /* red enamel: icons, number discs, second plates */
+  --ink: #3a130d;          /* words on cream */
+
+  /* the tablecloth: red and white checks (two crossing red stripes on cream) */
+  --cloth-size: 6rem;
+  --cloth-red: 190 24 38;
+  --cloth:
+    linear-gradient(90deg, rgb(var(--cloth-red) / 0.62) 50%, transparent 50%) 50% 0 / var(--cloth-size) var(--cloth-size),
+    linear-gradient(rgb(var(--cloth-red) / 0.62) 50%, transparent 50%) 50% 0 / var(--cloth-size) var(--cloth-size),
+    linear-gradient(#fff4ee, #fff4ee);
+  /* fine threads, so the cloth looks woven */
+  --cloth-threads:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 4px);
+  /* the evening light in the room: brighter at the edges, calm behind the words */
+  --dim: 48 8 14;
+  --dim-words: 0.76;
+  --dim-edge: 0.62;
+  --shade: linear-gradient(90deg, rgb(var(--dim) / var(--dim-edge)), rgb(var(--dim) / var(--dim-words)) 12%, rgb(var(--dim) / var(--dim-words)) 88%, rgb(var(--dim) / var(--dim-edge)));
+  /* the shaded side of the lit sign letters */
+  --sign-side: #8d1721; /* deep red */
+  --rim: linear-gradient(160deg, rgb(var(--streetlight-rgb) / 0.55), rgb(var(--cream-rgb) / 0.12) 30%, rgb(var(--cream-rgb) / 0.04) 60%, rgb(var(--neon-rgb) / 0.35));
+  --lift:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 0.5rem 1rem -0.25rem rgb(0 0 0 / 0.5),
+    0 2rem 3rem -1rem rgb(0 0 0 / 0.75);
+}
+
+/* ---------- 1. Sign letters with thickness ---------- */
+.hero__title,
+.final__title,
+.site-footer__name {
+  text-shadow:
+    0.01em 0.01em 0 var(--sign-side),
+    0.02em 0.02em 0 var(--sign-side),
+    0.03em 0.03em 0 var(--sign-side),
+    0.04em 0.04em 0 var(--sign-side),
+    0.06em 0.09em 0.12em rgb(0 0 0 / 0.7),
+    0 0 4rem rgb(var(--streetlight-rgb) / 0.28);
+}
+
+.menu__title,
+.section-title {
+  text-shadow:
+    0.012em 0.012em 0 var(--sign-side),
+    0.024em 0.024em 0 var(--sign-side),
+    0.036em 0.036em 0 var(--sign-side),
+    0.05em 0.08em 0.12em rgb(0 0 0 / 0.65),
+    0 0 4rem rgb(var(--streetlight-rgb) / 0.2);
+}
+
+/* ---------- 2. Hero: the same tablecloth, fading up into the dark ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(transparent 70%, rgb(0 0 0 / 0.35)),
+    radial-gradient(50% 55% at 75% 55%, rgb(var(--streetlight-rgb) / 0.12), transparent 75%),
+    var(--shade),
+    var(--cloth-threads),
+    var(--cloth);
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+  pointer-events: none;
+}
+
+/* computers: the burger drifts while you scroll, so its "Drag to spin" line
+   fades away as soon as scrolling starts instead of sliding over the page */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+    .hero__hint {
+      animation: hint-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 5rem;
+    }
+  }
+}
+
+@keyframes hint-away {
+  to {
+    opacity: 0;
+  }
+}
+
+/* the halal seal stands off the wall */
+.halal-badge {
+  filter: drop-shadow(0 0.5rem 0.5rem rgb(0 0 0 / 0.55));
+}
+
+/* ---------- 3. Marquee: a lit sign rail, in front of the hero ---------- */
+.marquee {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  background:
+    linear-gradient(to bottom, rgb(var(--cream-rgb) / 0.1), transparent 45%),
+    var(--griddle);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--cream-rgb) / 0.2),
+    inset 0 -2px 0 rgb(0 0 0 / 0.45),
+    0 -1rem 2rem -0.5rem rgb(0 0 0 / 0.6),
+    0 1rem 2rem -0.5rem rgb(0 0 0 / 0.7);
+}
+
+/* rows of small bulbs along the top and bottom edge */
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  inset: 0.25rem 0 auto;
+  height: 0.5rem;
+  background: radial-gradient(circle, var(--streetlight) 0 2px, rgb(var(--streetlight-rgb) / 0.3) 2.5px, transparent 4px) 0 0 / 1.5rem 0.5rem repeat-x;
+  pointer-events: none;
+}
+
+.marquee::after {
+  inset: auto 0 0.25rem;
+}
+
+.marquee__window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 1.125rem;
+  outline-offset: -4px;
+}
+
+.marquee__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sign);
+  font-weight: var(--weight-sign);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 var(--sign-side), 2px 2px 0 var(--sign-side), 0 0 1.5rem rgb(var(--streetlight-rgb) / 0.35);
+}
+
+.marquee__list li::after {
+  content: "★" / "";
+  margin-inline: var(--space-5);
+  color: var(--streetlight);
+  font-size: 0.75em;
+}
+
+.marquee__list[aria-hidden] {
+  display: none;
+}
+
+/* it moves only for visitors who have not asked for less motion
+   (js/marquee.js adds is-ready, moves the track and handles dragging) */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.is-ready .marquee__window {
+    cursor: grab;
+    touch-action: pan-y; /* up and down still scrolls the page */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .marquee.is-ready.is-dragging .marquee__window {
+    cursor: grabbing;
+  }
+
+  .marquee.is-ready .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee.is-ready .marquee__list {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    min-width: 100vw;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 4. One background behind every section, menu to the last line ----------
+   A red and white diner tablecloth under evening light: woven threads, soft
+   fold lines where the cloth was ironed, and warm pools from the lamps.
+   It runs down the whole page with no seams between sections. */
+.backdrop {
+  position: relative;
+  z-index: 1; /* in front of the hero, behind the marquee */
+  isolation: isolate;
+  background:
+    /* lamp light */
+    radial-gradient(44rem 30rem at 90% 10%, rgb(var(--streetlight-rgb) / 0.1), transparent 70%),
+    radial-gradient(44rem 34rem at 6% 42%, rgb(var(--streetlight-rgb) / 0.08), transparent 70%),
+    radial-gradient(44rem 34rem at 92% 76%, rgb(var(--streetlight-rgb) / 0.09), transparent 70%),
+    /* fold lines: a dark side and a lit side */
+    linear-gradient(transparent calc(50% - 3rem), rgb(0 0 0 / 0.2) 50%, rgb(var(--cream-rgb) / 0.05) 50%, transparent calc(50% + 4rem)) 0 0 / 100% 60rem,
+    var(--shade),
+    var(--cloth-threads),
+    var(--cloth);
+}
+
+/* the outline button is readable on the checks */
+.hero__actions .button--ghost {
+  background: rgb(var(--night-rgb) / 0.85);
+}
+
+/* words that lie straight on the cloth get a soft dark edge */
+.hero__line,
+.hero__hint,
+.menu__line,
+.section-line {
+  color: var(--cream);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.85), 0 0 0.75rem rgb(0 0 0 / 0.6);
+}
+
+@media (max-width: 51.99rem) {
+  :root {
+    --cloth-size: 4.5rem;
+  }
+}
+
+.direct::before,
+.visit::before,
+.final::before {
+  background: none;
+}
+
+/* ---------- 4b. Menu sizes: heading and all 4 dishes fit one laptop screen ---------- */
+.menu {
+  padding-block: var(--space-7) var(--space-8);
+  scroll-margin-top: calc(-1 * var(--space-4)); /* the Menu link hides the strip above */
+}
+
+.menu__intro {
+  margin-bottom: var(--space-6);
+}
+
+.dish[data-dish="french-toast"] img {
+  object-position: 50% 28%;
+}
+
+.dish__photo img {
+  aspect-ratio: 5 / 4;
+}
+
+@media (min-width: 52rem) {
+  .menu__intro {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--space-6);
+  }
+
+  .menu__line {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 68rem) {
+  .menu__title {
+    font-size: clamp(3.5rem, 5vw, 5rem);
+  }
+
+  .dish__name {
+    font-size: clamp(1.5rem, 0.9rem + 0.9vw, 1.875rem);
+  }
+}
+
+/* ---------- 5. Raised panels: lit rim, real shadow, a second plate behind ---------- */
+.dish,
+.how__steps,
+.visit__board,
+.direct__points {
+  position: relative;
+  isolation: isolate;
+}
+
+.dish,
+.how__steps,
+.visit__board {
+  background:
+    radial-gradient(90% 12rem at 50% 0, rgb(var(--streetlight-rgb) / 0.14), transparent),
+    linear-gradient(to bottom, rgb(var(--cream-rgb) / 0.1), transparent 45%),
+    var(--griddle);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--cream-rgb) / 0.2),
+    inset 0 -2px 0 rgb(0 0 0 / 0.4),
+    var(--lift);
+}
+
+/* the plate behind */
+.dish::before,
+.how__steps::before,
+.visit__board::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 1rem 0.875rem -0.75rem;
+  border-radius: inherit;
+  background: var(--enamel);
+  box-shadow:
+    inset 0 -1px 0 rgb(var(--cream-rgb) / 0.16),
+    0 1.5rem 2.5rem -0.75rem rgb(0 0 0 / 0.8);
+}
+
+/* the panel's own face, so the plate shows only below it */
+.dish::after,
+.how__steps::after,
+.visit__board::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    radial-gradient(90% 12rem at 50% 0, rgb(var(--streetlight-rgb) / 0.14), transparent) padding-box,
+    linear-gradient(to bottom, rgb(var(--cream-rgb) / 0.1), transparent 45%) padding-box,
+    linear-gradient(var(--griddle), var(--griddle)) padding-box,
+    var(--rim) border-box;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+/* photos sit inside the card, under glass */
+.dish__photo {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 1px 0 1px rgb(var(--cream-rgb) / 0.14),
+    0 0.75rem 1.25rem -0.5rem rgb(0 0 0 / 0.75);
+}
+
+.dish__photo::after {
+  background:
+    linear-gradient(125deg, rgb(var(--cream-rgb) / 0.2), transparent 32%),
+    radial-gradient(70% 55% at 50% 0%, rgb(var(--streetlight-rgb) / 0.26), transparent 70%),
+    radial-gradient(85% 85% at 50% 45%, transparent 55%, rgb(var(--night-rgb) / 0.65) 100%);
+  box-shadow: inset 0 0.5rem 1rem rgb(0 0 0 / 0.45), inset 0 -0.5rem 1rem rgb(0 0 0 / 0.35);
+}
+
+@media (hover: hover) {
+  .dish:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgb(var(--cream-rgb) / 0.28),
+      inset 0 -2px 0 rgb(0 0 0 / 0.4),
+      0 0 2rem rgb(var(--streetlight-rgb) / 0.16),
+      0 2.5rem 4rem -1rem rgb(0 0 0 / 0.85);
+  }
+}
+
+/* step numbers: a deeper lit socket */
+.how__number {
+  box-shadow:
+    inset 0 4px 10px rgb(0 0 0 / 0.75),
+    inset 0 -1px 0 rgb(var(--cream-rgb) / 0.16),
+    0 0 0 1px rgb(var(--streetlight-rgb) / 0.6),
+    0 0 0 6px rgb(var(--cream-rgb) / 0.05),
+    0 0 1.75rem rgb(var(--streetlight-rgb) / 0.28);
+}
+
+/* a pane of glass behind the 3 reasons */
+.direct__points::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(140deg, rgb(var(--cream-rgb) / 0.12), transparent 40%) padding-box,
+    linear-gradient(var(--griddle), var(--griddle)) padding-box,
+    var(--rim) border-box;
+  box-shadow: inset 0 1px 0 rgb(var(--cream-rgb) / 0.14), var(--lift);
+}
+
+@media (min-width: 52rem) {
+  .direct__points::before {
+    inset: -1rem 0 -1rem -1.75rem;
+  }
+}
+
+/* ---------- 6. Visit: small lit tags ---------- */
+.visit__facts li {
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--streetlight-rgb) / 0.55),
+    inset 0 1px 0 rgb(var(--cream-rgb) / 0.25),
+    0 0.25rem 0.5rem rgb(0 0 0 / 0.45),
+    0 0 1rem rgb(var(--streetlight-rgb) / 0.2);
+}
+
+/* ---------- 7. Computers only (from 832px): shorter page end ----------
+   The last "Order straight from the griddle" section and the address and
+   phone in the footer are hidden (both are already higher on the page).
+   Privacy, the 3D burger credit (its licence asks for it) and the
+   copyright line stay. Phones and tablets keep everything. */
+.final {
+  overflow: clip;
+}
+
+@media (min-width: 52rem) {
+  .final,
+  .site-footer__address,
+  .site-footer__contact {
+    display: none;
+  }
+
+  .visit {
+    padding-bottom: var(--space-9);
+  }
+
+  .site-footer {
+    padding-block: var(--space-6);
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .site-footer__name {
+    font-size: 3.5rem;
+  }
+
+  .site-footer__cols {
+    display: block;
+  }
+
+  .site-footer__links {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .site-footer__small {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- 8. Footer: a counter with a lit edge ---------- */
+.site-footer {
+  background:
+    linear-gradient(to right, transparent, rgb(var(--streetlight-rgb) / 0.8) 20%, rgb(var(--streetlight-rgb) / 0.8) 50%, transparent) 0 0 / 100% 2px no-repeat,
+    linear-gradient(to bottom, rgb(var(--cream-rgb) / 0.12), transparent 9rem),
+    var(--griddle);
+  box-shadow:
+    0 -0.5rem 1.5rem rgb(var(--streetlight-rgb) / 0.12),
+    0 -2rem 3rem -1rem rgb(0 0 0 / 0.75);
+}
+
+/* ---------- 9. Buttons and header: domed, with a shadow under them ---------- */
+.button--primary,
+.order-button,
+.add-button {
+  background: #fffaf4;
+  color: var(--enamel);
+}
+
+/* a white enamel plate with a thin red line inside, like an old diner sign */
+.button--primary,
+.order-button,
+.add-button:not(:active, .is-pressed) {
+  box-shadow:
+    inset 0 0 0 3px #fffaf4,
+    inset 0 0 0 4.5px var(--enamel),
+    0 3px 0 #8d1721,
+    0 0.625rem 1rem -0.25rem rgb(0 0 0 / 0.6);
+}
+
+.add-button:is(:active, .is-pressed) {
+  box-shadow: inset 0 0 0 3px #fffaf4, inset 0 0 0 4.5px var(--enamel);
+}
+
+.order-button__count {
+  background: var(--enamel);
+  color: #fffaf4;
+}
+
+@media (hover: hover) {
+  .button--primary:hover,
+  .order-button:hover,
+  .add-button:not(:active, .is-pressed):hover {
+    background: var(--enamel);
+    color: #fffaf4;
+    box-shadow:
+      inset 0 0 0 3px var(--enamel),
+      inset 0 0 0 4.5px #fffaf4,
+      0 3px 0 #6f1019,
+      0 0.625rem 1rem -0.25rem rgb(0 0 0 / 0.6);
+  }
+
+  .order-button:hover .order-button__count {
+    background: #fffaf4;
+    color: var(--enamel);
+  }
+}
+
+.button--ghost {
+  box-shadow: inset 0 0 0 2px rgb(255 250 244 / 0.85);
+}
+
+@media (hover: hover) {
+  .button--ghost:hover {
+    box-shadow: inset 0 0 0 2px #fffaf4;
+  }
+}
+
+.site-header.is-solid .site-header__bar {
+  background-image: linear-gradient(to bottom, rgb(var(--cream-rgb) / 0.09), transparent);
+  box-shadow:
+    inset 0 -1px 0 rgb(var(--streetlight-rgb) / 0.3),
+    0 1rem 2rem -0.5rem rgb(0 0 0 / 0.8);
+}
+
+/* ---------- 10. Big and tall computer screens ---------- */
+@media (min-width: 52rem) {
+  /* the first screen never grows into a tall empty wall */
+  .hero__inner {
+    min-height: min(calc(100svh - var(--header-height)), 54rem);
+  }
+}
+
+@media (min-width: 100rem) {
+  /* wide monitors: use more of the width */
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 90rem);
+  }
+}
+
+/* ---------- 11. Open / Closed sign: phones and small tablets only ----------
+   Between the logo and "Your order". Hours come from index.html (js/hours.js). */
+.open-sign {
+  grid-area: sign;
+  justify-self: center;
+  margin: 0;
+  padding: 0.3125rem 0.4375rem;
+  border-radius: var(--radius-small);
+  font-family: var(--font-sign);
+  font-weight: var(--weight-sign);
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cream);
+  background: rgb(var(--night-rgb) / 0.75);
+  box-shadow:
+    inset 0 0 0 1.5px currentColor,
+    inset 0 2px 4px rgb(0 0 0 / 0.5),
+    0 0.25rem 0.5rem rgb(0 0 0 / 0.45),
+    0 0 0.75rem rgb(var(--streetlight-rgb) / 0.3);
+}
+
+.open-sign[data-state="closed"] {
+  color: var(--text-soft);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--cream-rgb) / 0.45),
+    inset 0 2px 4px rgb(0 0 0 / 0.5),
+    0 0.25rem 0.5rem rgb(0 0 0 / 0.45);
+}
+
+.open-sign[hidden] {
+  display: none;
+}
+
+@media (max-width: 51.99rem) {
+  .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo sign order"
+      "nav nav nav";
+    column-gap: var(--space-2);
+  }
+}
+
+/* very small phones: "PARSH'S" alone, so the sign fits */
+@media (max-width: 21.99rem) {
+  .logo__sub {
+    display: none;
+  }
+}
+
+@media (min-width: 52rem) {
+  .open-sign {
+    display: none;
+  }
+}
+
+/* ---------- 12. Enamel details: one red for every icon and disc ---------- */
+.how__number {
+  background:
+    radial-gradient(circle at 50% 25%, rgb(255 255 255 / 0.22), transparent 60%),
+    var(--enamel);
+  color: var(--cream);
+  text-shadow: 0 2px 2px rgb(0 0 0 / 0.4);
+  box-shadow:
+    inset 0 0 0 3px var(--enamel),
+    inset 0 0 0 4.5px rgb(var(--cream-rgb) / 0.85),
+    inset 0 -4px 8px rgb(0 0 0 / 0.35),
+    0 0.375rem 0.75rem rgb(0 0 0 / 0.5);
+}
+
+.halal-badge {
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 25%, rgb(255 255 255 / 0.2), transparent 65%),
+    var(--enamel);
+  box-shadow:
+    inset 0 0 0 3px var(--enamel),
+    inset 0 0 0 4.5px var(--cream);
+}
+
+/* the warm haze behind the burger, no pink */
+.hero__stage::before {
+  background: radial-gradient(closest-side, rgb(var(--streetlight-rgb) / 0.22), transparent);
+}
+
+/* ---------- 13. Our food: a cream paper menu lying on the tablecloth ---------- */
+.food {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.food__card {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+}
+
+/* the second plate behind, same as the other panels */
+.food__card::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 1rem 0.875rem -0.75rem;
+  border-radius: inherit;
+  background: var(--enamel);
+  box-shadow: 0 1.5rem 2.5rem -0.75rem rgb(0 0 0 / 0.8);
+}
+
+.food__card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 22rem at 50% 0, rgb(255 255 255 / 0.65), transparent),
+    #fffaf5;
+  box-shadow:
+    inset 0 0 0 0.5rem #fffaf5,
+    inset 0 0 0 calc(0.5rem + 2px) var(--enamel);
+}
+
+.food__intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.food__title {
+  color: var(--enamel);
+  text-shadow: 0.02em 0.03em 0 rgb(58 19 13 / 0.22);
+}
+
+.food__line {
+  text-wrap: balance;
+  font-size: var(--text-lg);
+}
+
+.food__promises,
+.food__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.food__promises {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-6);
+  padding-block: var(--space-5);
+  border-block: 2px dashed rgb(184 32 44 / 0.4);
+}
+
+.food__promises li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  font-weight: var(--weight-body-strong);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.food__promises li:first-child {
+  grid-column: 1 / -1;
+}
+
+.food__icon {
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.8125rem;
+  border-radius: 50%;
+  color: #fffaf4;
+  background:
+    radial-gradient(circle at 50% 25%, rgb(255 255 255 / 0.22), transparent 60%),
+    var(--enamel);
+  box-shadow:
+    inset 0 0 0 3px var(--enamel),
+    inset 0 0 0 4.5px rgb(255 250 244 / 0.85),
+    0 0.375rem 0.625rem rgb(58 19 13 / 0.35);
+}
+
+.food__list {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  margin-top: var(--space-6);
+}
+
+.food__dish {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* each photo sits on a round diner plate */
+.food__plate {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.3125rem solid #fff;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--enamel),
+    0 0.5rem 0.875rem rgb(58 19 13 / 0.4);
+}
+
+.food__name {
+  color: var(--enamel);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);
+  line-height: 1;
+}
+
+.food__text {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .food__card {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .food__promises {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .food__promises li:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 52rem) {
+  .food__card {
+    padding: var(--space-7);
+  }
+
+  .food__intro {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--space-6);
+  }
+
+  .food__line {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .food__title {
+    font-size: clamp(3rem, 4.6vw, 4.5rem);
+  }
+
+  .food__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .food__dish {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* ---------- 14. No glow: plain painted signs and paper ---------- */
+.hero__title,
+.final__title,
+.site-footer__name {
+  text-shadow:
+    0.01em 0.01em 0 var(--sign-side),
+    0.02em 0.02em 0 var(--sign-side),
+    0.03em 0.03em 0 var(--sign-side),
+    0.04em 0.04em 0 var(--sign-side),
+    0.06em 0.09em 0.12em rgb(0 0 0 / 0.6);
+}
+
+.menu__title,
+.section-title:not(.food__title) {
+  text-shadow:
+    0.012em 0.012em 0 var(--sign-side),
+    0.024em 0.024em 0 var(--sign-side),
+    0.036em 0.036em 0 var(--sign-side),
+    0.05em 0.08em 0.12em rgb(0 0 0 / 0.6);
+}
+
+.marquee__list {
+  text-shadow: 1px 1px 0 var(--sign-side), 2px 2px 0 var(--sign-side);
+}
+
+.marquee__list li::after {
+  color: #ff8f8a;
+}
+
+.dish__price,
+.hours dd,
+.site-footer__phone,
+.logo__name,
+.cart [class*="total"],
+.cart [class*="price"] {
+  text-shadow: none;
+}
+
+/* small bulbs in front of a line become red buttons with a white rim */
+.direct__name::before,
+.visit__ways li::before {
+  background: var(--enamel);
+  box-shadow: 0 0 0 2px #fffaf4;
+}
+
+.visit__facts li {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgb(255 250 244 / 0.6);
+}
+
+/* the footer edge: a white line and a red line, like a plate rim */
+.site-footer {
+  background:
+    linear-gradient(#fffaf4, #fffaf4) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--enamel), var(--enamel)) 0 5px / 100% 3px no-repeat,
+    var(--griddle);
+  box-shadow: 0 -2rem 3rem -1rem rgb(0 0 0 / 0.6);
+}
+
+.site-footer::before {
+  background: none;
+}
+
+/* form errors: light red, so they are still noticed */
+.field__error {
+  color: #ffaaa3;
+}
+
+.field__error::before {
+  background: #ffaaa3;
+}
+
+.field__input:user-invalid {
+  border-color: #ffaaa3;
+}
+
+.choice:has(:user-invalid) .choice__option {
+  box-shadow: inset 0 0 0 1px #ffaaa3;
+}
+
+/* ---------- 15. Open / Closed sign: a dot beside the word ---------- */
+.open-sign,
+.open-sign[data-state="closed"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.3125rem 0.4375rem;
+  box-shadow: inset 0 0 0 1.5px rgb(255 250 244 / 0.55);
+}
+
+.open-sign::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #35c46a; /* open */
+}
+
+/* closing soon: a green ring (still open); closed: red */
+.open-sign[data-state="soon"]::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px #35c46a;
+}
+
+.open-sign[data-state="closed"]::before {
+  background: #f0525a;
+}
+
+.open-sign[hidden] {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .open-sign,
+  .open-sign[data-state="closed"] {
+    display: none;
+  }
+}
+
+/* small phones: make room for the dot */
+@media (max-width: 23.99rem) {
+  .open-sign,
+  .open-sign[data-state="closed"] {
+    gap: 0.25rem;
+    padding-inline: 0.3125rem;
+    font-size: 0.875rem;
+  }
+
+  .logo {
+    gap: 0.25rem;
+  }
+
+  .logo__sub {
+    font-size: 0.75rem;
+  }
+
+  .order-button {
+    padding-left: 0.75rem;
+  }
+
+  .site-header__inner {
+    column-gap: var(--space-1);
+  }
+}
+
+/* ---------- 16. Diner lettering on the home page ---------- */
+.site-footer__name {
+  text-transform: lowercase;
+}
+
+.hero__title {
+  line-height: 0.98;
+}
+
+.menu__title,
+.section-title,
+.final__title {
+  line-height: 1;
+}
+
+.marquee__list {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dish__name,
+.how__name,
+.direct__name,
+.food__name {
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* numbers and small tags are plain menu type: easy to read */
+.dish__price,
+.hours dd,
+.open-sign,
+.halal-badge__big,
+.cart [class*="price"],
+.cart [class*="total"] {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.dish__price {
+  font-size: 1.625rem;
+}
+
+.open-sign,
+.open-sign[data-state="closed"] {
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.halal-badge__big {
+  font-size: 1.0625rem;
+}
+
+.hours dd {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.visit__heading {
+  font-size: 1.375rem;
+  letter-spacing: 0;
+  color: var(--cream);
+}
+
+.cart__total-price {
+  font-size: 1.75rem;
+}
+
+.cart-item__price {
+  font-size: 1.125rem;
+}
+
+/* phones: "Diner" sits under the name, so the sign has room */
+@media (max-width: 35.99rem) {
+  .logo {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .logo__name {
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  .logo__sub {
+    display: block;
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    margin-right: -0.22em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 22.49rem) {
+  .logo__name {
+    font-size: 1.5rem;
+  }
+
+  .order-button {
+    padding-left: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .open-sign,
+  .open-sign[data-state="closed"] {
+    padding-inline: 0.25rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 35.99rem) {
+  .logo {
+    justify-content: center;
+    min-height: 2.75rem; /* easy to tap */
+  }
+}
+
+@media (max-width: 21.99rem) {
+  .logo__name {
+    font-size: 1.375rem;
+  }
+
+  .order-button {
+    gap: 0.25rem;
+    padding: 0.25rem 0.375rem 0.25rem 0.5rem;
+  }
+}

@@ -4,6 +4,30 @@ Newest changes at the top.
 
 ---
 
+## 2026-12-03 — Classic diner look on the home page
+The approved design from the `original-site` folder is now the real site (`main`). The menu, prices, photos, cart and ordering code did not change.
+
+### Added
+- `css/layers.css`: the home page look — red and white tablecloth, sign letters with thickness, raised panels with a red plate behind, enamel buttons and badges.
+- `js/marquee.js`: the moving strip under the hero. It can be dragged, moved with the arrow keys, and stays still with reduce motion.
+- `js/hours.js`: the Open / Closing / Closed sign in the header (phones and small tablets). Always India time; the hours are read from the details for Google in `index.html`.
+- `index.html`: the marquee, the sign, and the "What's on your plate" food section (5 promises with icons, and the story of each dish; no prices).
+- `assets/fonts/`: Oleo Script and Libre Franklin (with ₹), and their licences.
+
+### Changed
+- `css/site.css`: the new fonts, and headings are no longer in capitals.
+- `index.html`, `privacy.html`, `404.html`: load the new fonts early. The privacy and 404 pages keep the dark night colours.
+- `CREDITS.md`, `SITE-PLAN.md` section 3, `PROMPTS.md`.
+
+### Not removed
+- The old font files (Big Shoulders Display, Figtree) stay in the folder. The website no longer loads them.
+
+### Checked (local preview on port 3002, in a separate Chrome with a fresh profile)
+- 320, 360, 375, 768, 1024, 1366 and 1920 px, home, privacy and 404: no sideways scrolling, nothing cut off.
+- Ordering at 375 and 1366 px, Pickup and Delivery: add, quantity, remove, totals, form errors, WhatsApp message and Sheet data correct. Sending was blocked, so no order went out.
+- Marquee drag (mouse and finger) and arrow keys, the Open / Closed sign at 11 test times, reduce motion, the 3D burger. No console errors (only the expected "404" line when opening a made-up address).
+- Lighthouse, phone: home 96 / 100 / 100 / 100, privacy 100 in all four, 404 page 100 / 100 / 100 / 63 (search score is low on purpose: the page asks search engines not to list it). Computer: home 100 in all four.
+
 ## 2026-11-16 — Phase 4, Step 6: Final launch check — Phase 4 complete
 The site is online as a demo at https://parshs-diner-3d.vercel.app. Phase 4 (speed, testing and going online) is complete.
 

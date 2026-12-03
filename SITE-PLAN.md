@@ -27,18 +27,23 @@ Planned folders:
 ## 3. Design system
 Mood: dark night diner (a night street), with calm spacing and big capital headings.
 
-Colours (each has one job):
+Colours on the home page, since 2026-12-03 (each has one job):
 | Name | Hex | Job |
 |---|---|---|
-| Night | #1A1220 | Page background |
-| Griddle | #2A1C2E | Cards, panels, cart |
-| Neon sign | #FF4F6D | Things you tap (buttons, actions) — only these |
-| Streetlight | #F7B538 | Prices and highlights — only these |
-| Bun cream | #F6E9D8 | All text |
+| Espresso | #1C0D0B | Page and dark fields |
+| Chocolate | #321714 | Cards, panels, header, cart |
+| White enamel | #FFFAF4 | Things you tap, prices and highlights |
+| Cream | #FFF7EE | Words |
+| Red enamel | #B8202C | Icons, number discs, plates behind panels |
+| Ink | #3A130D | Words on cream paper |
 
-Fonts:
-- Big Shoulders Display (700, 900) — big capital headings, like city shop signs.
-- Figtree (400, 600) — body text and buttons.
+Small extras, home page only: tablecloth checks (red 190 24 38 on #FFF4EE), sign-letter shade #8D1721, marquee stars #FF8F8A, form errors #FFAAA3, Open sign dots (green #35C46A, red #F0525A).
+
+Colours on the privacy and 404 pages (unchanged): Night #1A1220, Griddle #2A1C2E, Neon sign #FF4F6D, Streetlight #F7B538, Bun cream #F6E9D8.
+
+Fonts (every page):
+- Oleo Script (700) — headings and logo, like painted diner lettering. Never set in capitals.
+- Libre Franklin (400 to 700) — body text, buttons, prices and numbers.
 
 Depth (the site must NOT look flat):
 - Real 3D burger with studio light and a soft shadow under it.

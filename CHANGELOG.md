@@ -4,6 +4,17 @@ Newest changes at the top.
 
 ---
 
+## 2026-12-04 — Remove the 100% Halal badge from the hero
+### Removed
+- `index.html`: the round "100% Halal" badge above the "Hot off the griddle." heading.
+- `css/home.css` and `css/layers.css`: the badge's styles, which nothing used any more.
+
+"100% halal" stays in the page title, the descriptions for Google and sharing, and the share image. Made in the `main-site` folder (the live version); the separate redesign work was not touched.
+
+### Checked
+- Local preview at 375px and a wider window: badge gone, layout fine, no console errors.
+- Ordering flow: cart total correct (3 burgers ₹660), Delivery and Pickup WhatsApp messages and Sheet data correct, address only for Delivery (sends blocked, no order sent).
+
 ## 2026-12-03 — Classic diner look on the home page
 The approved design from the `original-site` folder is now the real site (`main`). The menu, prices, photos, cart and ordering code did not change.
 
